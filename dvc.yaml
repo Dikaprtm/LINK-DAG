@@ -1,0 +1,39 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - src/prepare.py
+      - data/raw/oil.csv
+    outs:
+      - data/processed/data_clean.csv
+
+  feature:
+    cmd: python src/feature.py
+    deps:
+      - src/feature.py
+      - data/processed/data_clean.csv
+    outs:
+      - data/processed/data_feature.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/data_feature.csv
+    outs:
+      - models/model.pkl
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/model.pkl
+      - data/processed/data_feature.csv
+
+  anomaly:
+    cmd: python src/anomaly.py
+    deps:
+      - src/anomaly.py
+      - data/processed/data_clean.csv
+    outs:
+      - data/processed/data_anomaly.csv

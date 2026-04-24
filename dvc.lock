@@ -1,0 +1,81 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/oil.csv
+      hash: md5
+      md5: 78a6ad302f2ae0d4d4bb7b596e05b0a0
+      size: 43856
+    - path: src/prepare.py
+      hash: md5
+      md5: 4c99f94473197bb49011c16040f5c8a7
+      size: 495
+    outs:
+    - path: data/processed/data_clean.csv
+      hash: md5
+      md5: 4732414d6e47ea85c719015655f31806
+      size: 46155
+  feature:
+    cmd: python src/feature.py
+    deps:
+    - path: data/processed/data_clean.csv
+      hash: md5
+      md5: 4732414d6e47ea85c719015655f31806
+      size: 46155
+    - path: src/feature.py
+      hash: md5
+      md5: e24d031fc8fbb9251d34521d02a9da63
+      size: 958
+    outs:
+    - path: data/processed/data_feature.csv
+      hash: md5
+      md5: 1c9c8df6b1e413bd33521954a146ec29
+      size: 62232
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/data_feature.csv
+      hash: md5
+      md5: 1c9c8df6b1e413bd33521954a146ec29
+      size: 62232
+    - path: src/train.py
+      hash: md5
+      md5: ce1d9a2e37aaf6cd90890d414d9ea3cd
+      size: 743
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 6c646d4c22520e1d19ccfbc1bc593a11
+      size: 2934385
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/data_feature.csv
+      hash: md5
+      md5: 1c9c8df6b1e413bd33521954a146ec29
+      size: 62232
+    - path: models/model.pkl
+      hash: md5
+      md5: 6c646d4c22520e1d19ccfbc1bc593a11
+      size: 2934385
+    - path: src/evaluate.py
+      hash: md5
+      md5: a898e4defe0111a1d9466c9187600bab
+      size: 701
+  anomaly:
+    cmd: python src/anomaly.py
+    deps:
+    - path: data/processed/data_clean.csv
+      hash: md5
+      md5: 4732414d6e47ea85c719015655f31806
+      size: 46155
+    - path: src/anomaly.py
+      hash: md5
+      md5: a6f58cee86b3cb961320dee92a8d6451
+      size: 776
+    outs:
+    - path: data/processed/data_anomaly.csv
+      hash: md5
+      md5: a8acbf3a159a4fb17b5f1413c8351f3f
+      size: 62800
